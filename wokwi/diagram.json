@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "author": "Doorbell Extender Project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "rx",
+      "top": 0,
+      "left": 0,
+      "attrs": { "label": "RX — Doorbell Extender" }
+    },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "tx",
+      "top": 0,
+      "left": 400,
+      "attrs": { "label": "TX — Doorbell Button" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "doorbell-btn",
+      "top": 200,
+      "left": 500,
+      "attrs": { "color": "red", "label": "🔔 DOORBELL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "rx-led",
+      "top": -80,
+      "left": 80,
+      "attrs": { "color": "green", "label": "RX Signal" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "tx-led",
+      "top": -80,
+      "left": 480,
+      "attrs": { "color": "red", "label": "TX Active" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "retransmit-led",
+      "top": -80,
+      "left": 160,
+      "attrs": { "color": "blue", "label": "Retransmit" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -40,
+      "left": 90,
+      "attrs": { "resistance": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -40,
+      "left": 490,
+      "attrs": { "resistance": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -40,
+      "left": 170,
+      "attrs": { "resistance": "220" }
+    }
+  ],
+  "connections": [
+    ["tx:4", "rx:4", "purple", ["v20", "h-200"]],
+    ["tx:GND.2", "rx:GND.2", "black", ["v30", "h-200"]],
+    ["doorbell-btn:1.l", "tx:12", "orange", []],
+    ["doorbell-btn:2.l", "tx:GND.1", "black", []],
+    ["tx-led:A", "r2:2", "", []],
+    ["r2:1", "tx:2", "red", []],
+    ["tx-led:C", "tx:GND.1", "black", []],
+    ["rx-led:A", "r1:2", "", []],
+    ["r1:1", "rx:2", "green", []],
+    ["rx-led:C", "rx:GND.1", "black", []],
+    ["retransmit-led:A", "r3:2", "", []],
+    ["r3:1", "rx:15", "blue", []],
+    ["retransmit-led:C", "rx:GND.1", "black", []]
+  ]
+}
+

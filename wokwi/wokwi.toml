@@ -1,0 +1,8 @@
+# Wokwi Simulation Configuration
+# ESP32 Doorbell Extender — Simulated without CC1101
+# Uses GPIO wire between two ESP32s to simulate 433 MHz link
+
+[wokwi]
+version = 1
+firmware = "../.pio/build/wokwi-sim/firmware.bin"
+elf = "../.pio/build/wokwi-sim/firmware.elf"
